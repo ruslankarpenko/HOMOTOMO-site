@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Номотомо — підготовчі курси до НМТ</title>
+<meta name="description" content="Підготовка до НМТ: математика, українська мова, історія України, англійська.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#8C52FF;--y:#FFC800;--d:#1d0b45;--w:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--d);font:500 17px/1.6 Montserrat,Arial,sans-serif}
+.w{max-width:1040px;margin:auto;padding:0 22px}
+h1,h2,.logo{font-family:Unbounded,Montserrat,sans-serif;line-height:1.15}
+h2{font-size:clamp(28px,5vw,42px);margin:0 0 28px}
+header{background:var(--p);color:var(--w);padding:20px 0 80px}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{color:var(--y);font-size:18px}
+h1{font-size:clamp(44px,10vw,104px);margin:72px 0 20px;color:var(--y)}
+header p{font-size:21px;max-width:520px}
+.btn{display:inline-block;border:0;border-radius:99px;background:var(--y);color:var(--d);font:700 17px Montserrat,sans-serif;padding:14px 30px;text-decoration:none;cursor:pointer}
+section{padding:72px 0}
+.sub{border-top:3px solid var(--d)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:3px solid var(--d)}
+.row h3{margin:0;font-size:clamp(19px,4vw,32px);overflow-wrap:anywhere}.row p{margin:0}
+.how{background:var(--y)}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding-left:20px;margin:0;font-weight:700;font-size:20px}
+#form{background:var(--d);color:var(--w)}
+form{display:grid;gap:14px;max-width:520px}
+input,select{width:100%;padding:14px;border-radius:10px;border:0;font:inherit}
+.check{display:flex;gap:10px;font-size:14px}.check input{width:auto}
+.hp{position:absolute;left:-9999px}
+:focus-visible{outline:3px solid #ff6a3d;outline-offset:2px}
+footer{padding:28px 0}footer a{color:inherit}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <nav><span class="logo">НОМОТОМО</span><a class="btn" href="#form">Записатися</a></nav>
+  <h1>НМТ без паніки</h1>
+  <p>Підготовчі курси з чотирьох предметів: пояснення, практика та пробні тести.</p>
+</div></header>
+<main>
+<section><div class="w">
+  <h2>Обирайте предмет</h2>
+  <div class="sub">
+    <div class="row"><h3>Математика</h3><p>Алгебра, геометрія та тестові завдання.</p></div>
+    <div class="row"><h3>Українська мова</h3><p>Правила, практика та типові помилки.</p></div>
+    <div class="row"><h3>Історія України</h3><p>Події, дати, постаті та джерела.</p></div>
+    <div class="row"><h3>Англійська мова</h3><p>Читання, лексика та граматика.</p></div>
+  </div>
+</div></section>
+<section class="how"><div class="w">
+  <h2>Як ми вчимося</h2>
+  <ol><li>Розбираємо тему</li><li>Виконуєте домашнє завдання</li><li>Пишете пробний тест</li><li>Аналізуємо помилки</li></ol>
+</div></section>
+<section id="form"><div class="w">
+  <h2>Залиште заявку</h2>
+  <p>Розклад і вартість повідомимо у відповідь.</p>
+  <form id="f">
+    <input name="name" placeholder="Ім’я" aria-label="Ім’я" required maxlength="80">
+    <input name="contact" placeholder="Телефон, Telegram або email" aria-label="Контакт" required maxlength="100">
+    <select name="subject" aria-label="Предмет"><option>Математика</option><option>Українська мова</option><option>Історія України</option><option>Англійська мова</option><option>Кілька предметів</option></select>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="check"><input type="checkbox" required>Погоджуюся на обробку даних для відповіді на заявку. Якщо мені менше 18, батьки про неї знають.</label>
+    <button class="btn">Надіслати</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer><div class="w">Номотомо, <a href="mailto:info@nomotomo.com">info@nomotomo.com</a></div></footer>
+<script>
+const URL_BACKEND = "ВСТАВТЕ_URL_APPS_SCRIPT";
+f.onsubmit = async e => {
+  e.preventDefault();
+  const b = f.querySelector("button");
+  b.disabled = true; msg.textContent = "Надсилаємо…";
+  try {
+    const r = await fetch(URL_BACKEND, {method:"POST", body:new URLSearchParams(new FormData(f))});
+    if (!(await r.json()).ok) throw 0;
+    f.reset(); msg.textContent = "Дякуємо! Заявку отримано.";
+  } catch {
+    msg.textContent = "Не вдалося надіслати. Напишіть на info@nomotomo.com.";
+  }
+  b.disabled = false;
+};
+</script>
+</body>
+</html>
